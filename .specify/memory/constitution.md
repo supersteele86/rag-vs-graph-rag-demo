@@ -1,50 +1,157 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: (uninitialized template) -> 1.0.0
+Bump rationale: Initial ratification of the constitution; all placeholders
+replaced with concrete principles tailored to a small RAG vs Graph RAG demo.
+
+Modified principles:
+  - [PRINCIPLE_1_NAME] -> I. Side-by-Side Comparability (NON-NEGOTIABLE)
+  - [PRINCIPLE_2_NAME] -> II. Demo-Scale Simplicity
+  - [PRINCIPLE_3_NAME] -> III. Reproducibility
+  - [PRINCIPLE_4_NAME] -> IV. Transparent Observability
+  - [PRINCIPLE_5_NAME] -> V. Documented Quickstart
+
+Added sections:
+  - Demo Scope Constraints (replaces [SECTION_2_NAME])
+  - Development Workflow & Quality Gates (replaces [SECTION_3_NAME])
+  - Governance (filled in)
+
+Removed sections: none
+
+Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (generic Constitution Check gate; no
+       principle-specific edits required)
+  - ✅ .specify/templates/spec-template.md (no constitution-specific references)
+  - ✅ .specify/templates/tasks-template.md (task categories already compatible
+       with observability + simplicity principles)
+  - ✅ .specify/templates/checklist-template.md (generic; no edits required)
+  - ⚠ README.md (not present in repository; deferred — will be authored as part
+       of Principle V "Documented Quickstart" during first feature)
+
+Follow-up TODOs:
+  - TODO(README): Author top-level README.md with quickstart + demo comparison
+    instructions when the first feature lands.
+-->
+
+# RAG vs Graph RAG Demo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Side-by-Side Comparability (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The project's sole purpose is to make the differences between classical
+Retrieval-Augmented Generation (RAG) and Graph RAG observable on the same
+inputs. Therefore:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Both pipelines MUST accept the same corpus and the same user queries through
+  a shared interface.
+- Each query MUST produce a comparable, side-by-side result (answer, retrieved
+  context, and any traversal/graph evidence where applicable).
+- New features MUST land in both pipelines, or be explicitly scoped as
+  baseline-only / graph-only with rationale recorded in the spec.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: The demo loses its meaning if the two approaches cannot be compared
+on identical conditions; symmetry is the product.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Demo-Scale Simplicity
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+This is a small demo, not a production system. Therefore:
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Prefer a single repository, single runtime, and the minimum number of
+  services required to run both pipelines locally.
+- New dependencies, services, or infrastructure MUST be justified against a
+  simpler alternative in the plan's Complexity Tracking section.
+- Optimizations for scale, multi-tenancy, or hardening are out of scope unless
+  they are the subject of the demo itself.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: Audience comprehension is the primary deliverable; complexity that
+does not illuminate the RAG vs Graph RAG contrast is waste.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Reproducibility
+
+A demo nobody else can run is not a demo. Therefore:
+
+- The repository MUST pin language and dependency versions (e.g., lockfile,
+  `requirements.txt` with versions, or equivalent).
+- The corpus, sample queries, and any embedding/graph build steps MUST be
+  reproducible from committed scripts or commands; ad-hoc manual steps are
+  prohibited.
+- Required external services (LLM provider, vector store, graph store) MUST be
+  configured via environment variables documented in the quickstart, with at
+  least one fully local or free-tier path described.
+
+Rationale: Reproducibility is what turns a slide into a demo.
+
+### IV. Transparent Observability
+
+The value of comparing RAG and Graph RAG is in seeing *why* each answer was
+produced. Therefore:
+
+- Each pipeline MUST surface, per query: the retrieved chunks / nodes / edges,
+  any rewritten queries, the final prompt sent to the LLM, and the raw LLM
+  response.
+- Logs MUST be human-readable and emitted to stdout/stderr by default;
+  structured logging is encouraged but not required at this scale.
+- Secrets (API keys) MUST NOT be logged.
+
+Rationale: The teaching moment lives in the intermediate state, not just the
+final answer.
+
+### V. Documented Quickstart
+
+Anyone cloning the repository MUST be able to run both pipelines and reproduce
+the comparison from a single, current document (the project's README and/or
+the per-feature `quickstart.md`). The quickstart MUST cover: prerequisites,
+environment configuration, corpus ingestion, running a query against each
+pipeline, and interpreting the side-by-side output.
+
+Rationale: Undocumented demos do not survive contact with an audience.
+
+## Demo Scope Constraints
+
+- **Audience**: Engineers and technical stakeholders evaluating RAG vs Graph
+  RAG; not end users.
+- **Scale**: Single-machine, single-user execution; corpus sized to run on a
+  laptop in minutes, not hours.
+- **Out of scope**: Authentication, multi-tenancy, horizontal scaling,
+  production deployment, fine-tuning of base models, and UI polish beyond what
+  is needed to read the side-by-side output.
+- **Allowed tech**: Python or TypeScript runtime; any embedding model, vector
+  store, and graph store may be chosen, provided Principles II and III are
+  satisfied. Changes to the chosen stack require a constitution amendment or
+  documented exception in the feature plan.
+
+## Development Workflow & Quality Gates
+
+- **Spec-first**: New behavior MUST originate from a `/speckit.specify`
+  feature spec before implementation work begins.
+- **Plan gate**: The Constitution Check section of `plan-template.md` MUST be
+  passed before Phase 0 research and re-checked after Phase 1 design. Any
+  violation MUST appear in Complexity Tracking with justification.
+- **Tests**: Automated tests are OPTIONAL for this demo and SHOULD be added
+  only when they protect the comparison's integrity (e.g., a regression test
+  that both pipelines return non-empty answers for the canonical query set).
+- **Reviews**: Changes MUST be reviewable as a single PR per feature; PR
+  descriptions MUST state which principles are touched and how compliance was
+  verified.
+- **Commits**: Commit after each logical task; do not bundle pipeline-A and
+  pipeline-B changes into a single commit unless they are inherently coupled.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes ad-hoc conventions for this repository.
+- Amendments require: (1) a PR that updates this file, (2) a Sync Impact
+  Report at the top of this file, and (3) updates to any dependent templates
+  in `.specify/templates/` that are affected.
+- **Versioning policy** (semantic):
+  - MAJOR: Removing or redefining a principle in a backward-incompatible way.
+  - MINOR: Adding a new principle or materially expanding an existing one.
+  - PATCH: Wording, clarification, or non-semantic refinements.
+- **Compliance review**: Every PR description MUST confirm that the change
+  preserves Principle I (Side-by-Side Comparability) or explicitly scopes the
+  exception.
+- Runtime development guidance lives in the project README (see Principle V);
+  when README and constitution conflict, the constitution wins.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-14 | **Last Amended**: 2026-05-14
