@@ -1,0 +1,37 @@
+[
+  {
+    "id": "graph-vs-rag-overview",
+    "text": "What is the difference between classical RAG and Graph RAG?",
+    "note": "The flagship comparison query — should produce clearly distinct retrieved chunks vs. graph nodes"
+  },
+  {
+    "id": "knowledge-graph-basics",
+    "text": "How does a knowledge graph represent entities and relationships?",
+    "note": "Tests graph entity/edge retrieval vs. chunk similarity for structured-knowledge queries"
+  },
+  {
+    "id": "retrieval-augmented-generation",
+    "text": "How does retrieval-augmented generation improve language model answers?",
+    "note": "Strong classical RAG signal; graph pipeline should retrieve related NLP concepts"
+  },
+  {
+    "id": "embedding-similarity",
+    "text": "What is cosine similarity and why is it used for vector search?",
+    "note": "Tests mathematical concept retrieval — chunking vs. entity co-occurrence"
+  },
+  {
+    "id": "graph-traversal",
+    "text": "What algorithms are used to traverse a knowledge graph?",
+    "note": "Highlights graph-specific retrieval advantage for relationship-heavy queries"
+  },
+  {
+    "id": "chunk-overlap",
+    "text": "Why do text chunking strategies use overlapping windows?",
+    "note": "Classical RAG domain — tests whether graph pipeline surfaces related context-window concepts"
+  },
+  {
+    "id": "llm-context-window",
+    "text": "What limits the amount of context a language model can use?",
+    "note": "Good for comparing how each pipeline surfaces LLM architectural constraints"
+  }
+]
